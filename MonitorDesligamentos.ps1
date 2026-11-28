@@ -2410,7 +2410,7 @@ $gridRegistros.add_CellFormatting({
         $e.CellStyle.SelectionForeColor = [System.Drawing.Color]::White
     }
     # Roxo: exclusoes/remocoes. Verifica o tipo e o texto da descricao.
-    elseif ($textoLog -match '(?i)exclu[íi]d|exclus[aã]o|deletad|delete|removid|remo[cç][aã]o|apagado|apagar|del') {
+    elseif ($textoLog -match '(?i)exclu[íi]d|exclus[aã]o|deletad|delete|removid|remo[cç][aã]o|apagado|apagar|del') {
         $e.CellStyle.BackColor = [System.Drawing.Color]::FromArgb(76, 29, 149)
         $e.CellStyle.ForeColor = [System.Drawing.Color]::FromArgb(237, 233, 254)
         $e.CellStyle.SelectionBackColor = [System.Drawing.Color]::FromArgb(91, 33, 182)
