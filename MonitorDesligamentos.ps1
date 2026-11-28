@@ -1,4 +1,4 @@
-Add-Type -AssemblyName System.Windows.Forms
+﻿Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
 # ============================================================
@@ -724,6 +724,17 @@ $btnTesteComandaImp.BackColor = [System.Drawing.Color]::FromArgb(124, 58, 237)
 $btnTesteComandaImp.ForeColor = [System.Drawing.Color]::White
 $btnTesteComandaImp.FlatAppearance.BorderSize = 0
 
+# Monitor independente dos trabalhos de impressao (nao depende do Auto-atualizar geral).
+$btnMonitorarTrabalhos = New-Object System.Windows.Forms.Button
+$btnMonitorarTrabalhos.Text = "Monitorar trabalhos"
+$btnMonitorarTrabalhos.Location = New-Object System.Drawing.Point(885, 47)
+$btnMonitorarTrabalhos.Size = New-Object System.Drawing.Size(165, 30)
+$btnMonitorarTrabalhos.Anchor = "Top,Left"
+$btnMonitorarTrabalhos.FlatStyle = "Flat"
+$btnMonitorarTrabalhos.BackColor = [System.Drawing.Color]::FromArgb(8, 145, 178)
+$btnMonitorarTrabalhos.ForeColor = [System.Drawing.Color]::White
+$btnMonitorarTrabalhos.FlatAppearance.BorderSize = 0
+
 $btnAnalisarSpool.Add_Click({
     $dlg = New-Object System.Windows.Forms.OpenFileDialog
     $dlg.Title = "Selecionar arquivo de impressao do spooler"
@@ -926,6 +937,7 @@ $tabImpressoras.Controls.Add($btnSalvarListaImp)
 $tabImpressoras.Controls.Add($btnCopiarListaImp)
 $tabImpressoras.Controls.Add($btnAbrirWebImp)
 $tabImpressoras.Controls.Add($btnTesteComandaImp)
+$tabImpressoras.Controls.Add($btnMonitorarTrabalhos)
 $tabImpressoras.Controls.Add($gridImp)
 
 # ============================================================
@@ -1301,36 +1313,49 @@ $btnRenovarIPRemoto = New-Object System.Windows.Forms.Button
 $btnRenovarIPRemoto.Text = "Renovar IP"
 $btnRenovarIPRemoto.Location = New-Object System.Drawing.Point(292, 326)
 $btnRenovarIPRemoto.Size = New-Object System.Drawing.Size(130, 32)
+$lblMensagemRemota = New-Object System.Windows.Forms.Label
+$lblMensagemRemota.Text = "Mensagem para o usuario do computador remoto:"
+$lblMensagemRemota.Location = New-Object System.Drawing.Point(16, 369)
+$lblMensagemRemota.Size = New-Object System.Drawing.Size(285, 22)
+$txtMensagemRemota = New-Object System.Windows.Forms.TextBox
+$txtMensagemRemota.Location = New-Object System.Drawing.Point(300, 365)
+$txtMensagemRemota.Size = New-Object System.Drawing.Size(350, 26)
+$txtMensagemRemota.MaxLength = 500
+$txtMensagemRemota.Anchor = "Top,Left"
+$btnEnviarMensagemRemota = New-Object System.Windows.Forms.Button
+$btnEnviarMensagemRemota.Text = "Enviar mensagem"
+$btnEnviarMensagemRemota.Location = New-Object System.Drawing.Point(665, 363)
+$btnEnviarMensagemRemota.Size = New-Object System.Drawing.Size(140, 30)
 $lblAdminAcoesInfo = New-Object System.Windows.Forms.Label
-$lblAdminAcoesInfo.Text = "As acoes exigem WinRM ativo e uma conta autorizada. Renovar o IP pode interromper a sessao remota temporariamente."
-$lblAdminAcoesInfo.Location = New-Object System.Drawing.Point(16, 363)
-$lblAdminAcoesInfo.Size = New-Object System.Drawing.Size(900, 34)
+$lblAdminAcoesInfo.Text = "Acoes exigem WinRM e conta autorizada. A mensagem usa msg.exe e depende de uma sessao interativa no destino."
+$lblAdminAcoesInfo.Location = New-Object System.Drawing.Point(16, 397)
+$lblAdminAcoesInfo.Size = New-Object System.Drawing.Size(900, 24)
 $lblAdminAcoesInfo.AutoSize = $false
 
 $lblAdminLog = New-Object System.Windows.Forms.Label
 $lblAdminLog.Text = "Log de operacoes"
-$lblAdminLog.Location = New-Object System.Drawing.Point(16, 402)
+$lblAdminLog.Location = New-Object System.Drawing.Point(16, 426)
 $lblAdminLog.Size = New-Object System.Drawing.Size(300, 22)
 $txtAdminLog = New-Object System.Windows.Forms.TextBox
-$txtAdminLog.Location = New-Object System.Drawing.Point(16, 426)
-$txtAdminLog.Size = New-Object System.Drawing.Size(900, 218)
+$txtAdminLog.Location = New-Object System.Drawing.Point(16, 450)
+$txtAdminLog.Size = New-Object System.Drawing.Size(900, 194)
 $txtAdminLog.Multiline = $true
 $txtAdminLog.ReadOnly = $true
 $txtAdminLog.ScrollBars = "Vertical"
 $txtAdminLog.WordWrap = $false
 $txtAdminLog.Anchor = "Top,Bottom,Left,Right"
 
-foreach ($ctrl in @($lblAdminTitulo,$lblSrvDestino,$lblCompartilhamento,$lblCaminhoUNC,$lblUnidade,$lblRemotingTitulo,$lblRemotingInfo,$lblAdminAcoes,$lblAdminAcoesInfo,$lblAdminLog)) {
+foreach ($ctrl in @($lblAdminTitulo,$lblSrvDestino,$lblCompartilhamento,$lblCaminhoUNC,$lblUnidade,$lblRemotingTitulo,$lblRemotingInfo,$lblAdminAcoes,$lblMensagemRemota,$lblAdminAcoesInfo,$lblAdminLog)) {
     $ctrl.ForeColor = [System.Drawing.Color]::FromArgb(226, 232, 240)
 }
-foreach ($ctrl in @($btnResolverServidor,$btnTestarPasta,$btnAbrirPasta,$btnCopiarUNC,$btnConectarPasta,$btnTestarWinRM,$btnPrepararRemoto,$btnTrustedHost,$btnPrepararLocal,$btnCopiarPreparacao,$btnDesligarRemoto,$btnReiniciarRemoto,$btnRenovarIPRemoto)) {
+foreach ($ctrl in @($btnResolverServidor,$btnTestarPasta,$btnAbrirPasta,$btnCopiarUNC,$btnConectarPasta,$btnTestarWinRM,$btnPrepararRemoto,$btnTrustedHost,$btnPrepararLocal,$btnCopiarPreparacao,$btnDesligarRemoto,$btnReiniciarRemoto,$btnRenovarIPRemoto,$btnEnviarMensagemRemota)) {
     $ctrl.FlatStyle = "Flat"
 }
 $tabAdminRede.Controls.AddRange([System.Windows.Forms.Control[]]@(
     $lblAdminTitulo,$lblSrvDestino,$txtSrvDestino,$lblCompartilhamento,$txtCompartilhamento,$btnResolverServidor,$lblCaminhoUNC,
     $btnTestarPasta,$btnAbrirPasta,$btnCopiarUNC,$btnConectarPasta,$lblUnidade,$txtUnidade,$sepAdmin,
     $lblRemotingTitulo,$lblRemotingInfo,$btnTestarWinRM,$btnPrepararRemoto,$btnTrustedHost,$btnPrepararLocal,
-    $btnCopiarPreparacao,$lblAdminAcoes,$btnDesligarRemoto,$btnReiniciarRemoto,$btnRenovarIPRemoto,$lblAdminAcoesInfo,$lblAdminLog,$txtAdminLog
+    $btnCopiarPreparacao,$lblAdminAcoes,$btnDesligarRemoto,$btnReiniciarRemoto,$btnRenovarIPRemoto,$lblMensagemRemota,$txtMensagemRemota,$btnEnviarMensagemRemota,$lblAdminAcoesInfo,$lblAdminLog,$txtAdminLog
 ))
 $tabs.Controls.Add($tabAdminRede)
 
@@ -2399,6 +2424,257 @@ $gridRegistros.add_CellFormatting({
         $e.CellStyle.SelectionForeColor = [System.Drawing.Color]::FromArgb(30, 41, 59)
     }
 })
+
+# ============================================================
+#  MONITOR INDEPENDENTE DE TRABALHOS DE IMPRESSAO
+#  Consulta fila + eventos PrintService em intervalos curtos.
+# ============================================================
+function Abrir-MonitorTrabalhosImpressao {
+    try { $listaImpressoras = @(Get-Printer -ErrorAction Stop | Sort-Object Name) }
+    catch {
+        [System.Windows.Forms.MessageBox]::Show("Nao foi possivel consultar as impressoras instaladas.`r`n$($_.Exception.Message)", "Monitor de impressao", "OK", "Error") | Out-Null
+        return
+    }
+    if ($listaImpressoras.Count -eq 0) {
+        [System.Windows.Forms.MessageBox]::Show("Nenhuma impressora instalada foi encontrada.", "Monitor de impressao", "OK", "Information") | Out-Null
+        return
+    }
+
+    $janela = New-Object System.Windows.Forms.Form
+    $janela.Text = "Monitoramento de trabalhos de impressao"
+    $janela.Size = New-Object System.Drawing.Size(1080, 650)
+    $janela.MinimumSize = New-Object System.Drawing.Size(850, 480)
+    $janela.StartPosition = "CenterParent"
+    $janela.BackColor = [System.Drawing.Color]::FromArgb(243, 246, 250)
+
+    $lblImp = New-Object System.Windows.Forms.Label
+    $lblImp.Text = "Impressora:"
+    $lblImp.Location = New-Object System.Drawing.Point(14, 18)
+    $lblImp.Size = New-Object System.Drawing.Size(75, 23)
+    $cmbImp = New-Object System.Windows.Forms.ComboBox
+    $cmbImp.Location = New-Object System.Drawing.Point(90, 14)
+    $cmbImp.Size = New-Object System.Drawing.Size(390, 25)
+    $cmbImp.DropDownStyle = "DropDownList"
+    [void]$cmbImp.Items.Add("Todas as impressoras")
+    foreach ($printer in $listaImpressoras) { [void]$cmbImp.Items.Add($printer.Name) }
+    $cmbImp.SelectedIndex = 0
+
+    $btnIniciar = New-Object System.Windows.Forms.Button
+    $btnIniciar.Text = "Iniciar monitoramento"
+    $btnIniciar.Location = New-Object System.Drawing.Point(495, 12)
+    $btnIniciar.Size = New-Object System.Drawing.Size(165, 30)
+    $btnIniciar.BackColor = [System.Drawing.Color]::FromArgb(22, 101, 52)
+    $btnIniciar.ForeColor = [System.Drawing.Color]::White
+    $btnIniciar.FlatStyle = "Flat"
+    $btnIniciar.FlatAppearance.BorderSize = 0
+
+    $btnParar = New-Object System.Windows.Forms.Button
+    $btnParar.Text = "Parar"
+    $btnParar.Location = New-Object System.Drawing.Point(670, 12)
+    $btnParar.Size = New-Object System.Drawing.Size(85, 30)
+    $btnParar.Enabled = $false
+    $btnParar.FlatStyle = "Flat"
+
+    $btnExportar = New-Object System.Windows.Forms.Button
+    $btnExportar.Text = "Exportar TXT"
+    $btnExportar.Location = New-Object System.Drawing.Point(765, 12)
+    $btnExportar.Size = New-Object System.Drawing.Size(110, 30)
+    $btnExportar.FlatStyle = "Flat"
+
+    $lblEstado = New-Object System.Windows.Forms.Label
+    $lblEstado.Text = "Parado - aguardando inicio"
+    $lblEstado.Location = New-Object System.Drawing.Point(14, 53)
+    $lblEstado.Size = New-Object System.Drawing.Size(1000, 22)
+    $lblEstado.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
+
+    $gridMonitor = New-Object System.Windows.Forms.DataGridView
+    $gridMonitor.Location = New-Object System.Drawing.Point(14, 82)
+    $gridMonitor.Size = New-Object System.Drawing.Size(1035, 490)
+    $gridMonitor.Anchor = "Top,Bottom,Left,Right"
+    $gridMonitor.ReadOnly = $true
+    $gridMonitor.AllowUserToAddRows = $false
+    $gridMonitor.AllowUserToDeleteRows = $false
+    $gridMonitor.AutoSizeColumnsMode = "Fill"
+    $gridMonitor.SelectionMode = "FullRowSelect"
+    $gridMonitor.RowHeadersVisible = $false
+    $gridMonitor.BackgroundColor = [System.Drawing.Color]::White
+    $gridMonitor.Columns.Clear()
+    foreach ($col in @(@('DataHora','Data/hora'),@('Tipo','Tipo'),@('Impressora','Impressora'),@('Documento','Documento'),@('Detalhes','Detalhes'))) {
+        $c = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
+        $c.Name = $col[0]; $c.HeaderText = $col[1]
+        [void]$gridMonitor.Columns.Add($c)
+    }
+    $gridMonitor.Columns['DataHora'].FillWeight = 18
+    $gridMonitor.Columns['Tipo'].FillWeight = 12
+    $gridMonitor.Columns['Impressora'].FillWeight = 24
+    $gridMonitor.Columns['Documento'].FillWeight = 22
+    $gridMonitor.Columns['Detalhes'].FillWeight = 30
+
+    $janela.Controls.AddRange(@($lblImp,$cmbImp,$btnIniciar,$btnParar,$btnExportar,$lblEstado,$gridMonitor))
+    $script:MonitorImpDados = New-Object System.Collections.ArrayList
+    $script:MonitorImpVistos = @{}
+    $script:MonitorImpUltimaConsulta = Get-Date
+    $script:MonitorImpAtivo = $false
+
+    $timerMonitor = New-Object System.Windows.Forms.Timer
+    $timerMonitor.Interval = 1500
+
+    $adicionarLinha = {
+        param([string]$Tipo,[string]$Impressora,[string]$Documento,[string]$Detalhes,[string]$Cor)
+        $registro = [PSCustomObject]@{
+            DataHora=(Get-Date).ToString('yyyy-MM-dd HH:mm:ss.fff')
+            Tipo=$Tipo; Impressora=$Impressora; Documento=$Documento; Detalhes=$Detalhes
+        }
+        [void]$script:MonitorImpDados.Add($registro)
+        $idx = $gridMonitor.Rows.Add($registro.DataHora,$Tipo,$Impressora,$Documento,$Detalhes)
+        if ($Cor -eq 'erro') {
+            $gridMonitor.Rows[$idx].DefaultCellStyle.BackColor = [System.Drawing.Color]::FromArgb(127,29,29)
+            $gridMonitor.Rows[$idx].DefaultCellStyle.ForeColor = [System.Drawing.Color]::White
+        } elseif ($Cor -eq 'ok') {
+            $gridMonitor.Rows[$idx].DefaultCellStyle.BackColor = [System.Drawing.Color]::FromArgb(220,252,231)
+            $gridMonitor.Rows[$idx].DefaultCellStyle.ForeColor = [System.Drawing.Color]::FromArgb(20,83,45)
+        } elseif ($Cor -eq 'aviso') {
+            $gridMonitor.Rows[$idx].DefaultCellStyle.BackColor = [System.Drawing.Color]::FromArgb(254,243,199)
+            $gridMonitor.Rows[$idx].DefaultCellStyle.ForeColor = [System.Drawing.Color]::FromArgb(120,53,15)
+        }
+        if ($gridMonitor.Rows.Count -gt 1500) { $gridMonitor.Rows.RemoveAt(0) }
+        if ($gridMonitor.Rows.Count -gt 0) { $gridMonitor.FirstDisplayedScrollingRowIndex = $gridMonitor.Rows.Count - 1 }
+    }
+
+    $timerMonitor.Add_Tick({
+        try {
+            $selecionada = [string]$cmbImp.SelectedItem
+            $filtroNome = if ($selecionada -eq 'Todas as impressoras') { $null } else { $selecionada }
+
+            # Eventos do Windows: 307 = concluido pelo spooler; 6161/808 = erros.
+            try {
+                $filtroEventos = @{ LogName='Microsoft-Windows-PrintService/Operational'; Id=307,6161,808; StartTime=$script:MonitorImpUltimaConsulta.AddSeconds(-2) }
+                $eventos = @(Get-WinEvent -FilterHashtable $filtroEventos -MaxEvents 300 -ErrorAction Stop)
+                foreach ($ev in ($eventos | Sort-Object RecordId)) {
+                    if ($script:MonitorImpVistos.ContainsKey([string]$ev.RecordId)) { continue }
+                    $script:MonitorImpVistos[[string]$ev.RecordId] = $true
+                    $xml=$null; $imp=''; $doc=''
+                    try {
+                        $xml=[xml]$ev.ToXml()
+                        foreach ($d in $xml.Event.EventData.Data) {
+                            $n=[string]$d.Name; $v=[string]$d.'#text'
+                            if ($n -match 'PrinterName|Param3') { $imp=$v }
+                            if ($n -match 'DocumentName|Param2') { $doc=$v }
+                        }
+                    } catch {}
+                    if ($filtroNome -and $imp -and $imp -notlike "*$filtroNome*") { continue }
+                    $tipoEvento = switch ($ev.Id) { 307 {'Concluido pelo spooler'} 6161 {'Falha de impressao'} 808 {'Erro do servico de impressao'} default {'Evento'} }
+                    $corEvento = if ($ev.Id -eq 307) {'ok'} else {'erro'}
+                    $detalhe = (($ev.Message -replace '[\r\n]+',' ').Trim())
+                    if ($detalhe.Length -gt 450) { $detalhe=$detalhe.Substring(0,450)+'...' }
+                    if (-not $imp) { $imp='(nao identificado no evento)' }
+                    if (-not $doc) { $doc='(documento nao identificado)' }
+                    & $adicionarLinha $tipoEvento $imp $doc ("Evento ID {0} / Registro {1}: {2}" -f $ev.Id,$ev.RecordId,$detalhe) $corEvento
+                }
+            } catch {
+                if ($_.Exception.Message -notmatch 'No events were found') {
+                    $lblEstado.Text = "Monitor ativo - nao foi possivel ler o log de eventos: $($_.Exception.Message)"
+                }
+            }
+
+            # Fila atual: captura entrada/manutencao de trabalhos ainda pendentes.
+            $impsConsulta = if ($filtroNome) { @($filtroNome) } else { @($listaImpressoras | ForEach-Object { $_.Name }) }
+            foreach ($nomeImp in $impsConsulta) {
+                try {
+                    $jobs = @(Get-PrintJob -PrinterName $nomeImp -ErrorAction Stop)
+                    foreach ($job in $jobs) {
+                        $chave = '{0}|{1}|{2}' -f $nomeImp,$job.ID,$job.DocumentName
+                        if (-not $script:MonitorImpVistos.ContainsKey("fila:$chave")) {
+                            $script:MonitorImpVistos["fila:$chave"] = $true
+                            $tam = ''; try { $tam=[string]$job.Size } catch {}
+                            $st = [string]$job.JobStatus
+                            $cor = if ($st -match 'Error|Offline|Blocked|PaperOut|UserIntervention') {'erro'} else {'aviso'}
+                            & $adicionarLinha 'Na fila' $nomeImp ([string]$job.DocumentName) ("ID {0} | Status: {1} | Tamanho: {2} bytes" -f $job.ID,$st,$tam) $cor
+                        }
+                    }
+                } catch {
+                    # Uma impressora pode ficar temporariamente indisponivel; registra sem interromper as demais.
+                    $chaveErro = "filaerro:$nomeImp"
+                    if (-not $script:MonitorImpVistos.ContainsKey($chaveErro)) {
+                        $script:MonitorImpVistos[$chaveErro]=$true
+                        & $adicionarLinha 'Aviso de consulta' $nomeImp '' $_.Exception.Message 'aviso'
+                    }
+                }
+            }
+            $script:MonitorImpUltimaConsulta = Get-Date
+            $lblEstado.Text = "MONITORAMENTO ATIVO | Ultima verificacao: $(Get-Date -Format 'HH:mm:ss') | Registros: $($script:MonitorImpDados.Count) | Atualizacao: 1,5 s"
+        } catch {
+            $lblEstado.Text = "Erro no monitor: $($_.Exception.Message)"
+        }
+    })
+
+    $btnIniciar.Add_Click({
+        try {
+            $log = Get-WinEvent -ListLog 'Microsoft-Windows-PrintService/Operational' -ErrorAction Stop
+            if (-not $log.IsEnabled) {
+                try { wevtutil sl Microsoft-Windows-PrintService/Operational /e:true | Out-Null } catch {}
+                $log = Get-WinEvent -ListLog 'Microsoft-Windows-PrintService/Operational' -ErrorAction Stop
+            }
+            if (-not $log.IsEnabled) {
+                [System.Windows.Forms.MessageBox]::Show("O log PrintService/Operational esta desativado e nao foi possivel habilita-lo. Execute o script como administrador e tente novamente. A consulta da fila ainda pode funcionar.", "Log de impressao", "OK", "Warning") | Out-Null
+            }
+        } catch {
+            [System.Windows.Forms.MessageBox]::Show("Nao foi possivel acessar o log de impressao. Execute como administrador para obter o historico completo.`r`n$($_.Exception.Message)", "Log de impressao", "OK", "Warning") | Out-Null
+        }
+        $script:MonitorImpVistos = @{}
+        $script:MonitorImpUltimaConsulta = Get-Date
+        $script:MonitorImpAtivo = $true
+        $timerMonitor.Start()
+        $btnIniciar.Enabled=$false; $btnParar.Enabled=$true; $cmbImp.Enabled=$false
+        $lblEstado.Text = "MONITORAMENTO ATIVO | Capturando fila e eventos a partir de agora."
+        & $adicionarLinha 'Inicio' ([string]$cmbImp.SelectedItem) '' 'Monitoramento iniciado pelo usuario.' 'ok'
+        $timerMonitor_Tick = $null
+        # Primeira coleta imediata.
+        $timerMonitor.Stop(); $timerMonitor.Start()
+    })
+    $btnParar.Add_Click({
+        $timerMonitor.Stop(); $script:MonitorImpAtivo=$false
+        $btnIniciar.Enabled=$true; $btnParar.Enabled=$false; $cmbImp.Enabled=$true
+        $lblEstado.Text = "MONITORAMENTO PARADO | Registros coletados: $($script:MonitorImpDados.Count)"
+        & $adicionarLinha 'Parado' '' '' 'Monitoramento interrompido pelo usuario.' 'aviso'
+    })
+    $btnExportar.Add_Click({
+        if ($script:MonitorImpDados.Count -eq 0) {
+            [System.Windows.Forms.MessageBox]::Show('Ainda nao existem registros para exportar.','Exportar monitoramento','OK','Information') | Out-Null
+            return
+        }
+        $save = New-Object System.Windows.Forms.SaveFileDialog
+        $save.Filter='Arquivo de texto (*.txt)|*.txt'
+        $save.DefaultExt='txt'
+        $save.AddExtension=$true
+        $save.FileName=('Monitor_Impressao_{0}.txt' -f (Get-Date -Format 'yyyyMMdd_HHmmss'))
+        if ($save.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+            try {
+                $linhas = New-Object System.Collections.Generic.List[string]
+                $linhas.Add('RELATORIO DE MONITORAMENTO DE IMPRESSAO')
+                $linhas.Add(('Gerado em: {0}' -f (Get-Date -Format 'dd/MM/yyyy HH:mm:ss')))
+                $linhas.Add(('Total de registros: {0}' -f $script:MonitorImpDados.Count))
+                $linhas.Add(('=' * 110))
+                foreach ($registro in $script:MonitorImpDados) {
+                    $linhas.Add(('Data/Hora : {0}' -f $registro.DataHora))
+                    $linhas.Add(('Tipo      : {0}' -f $registro.Tipo))
+                    $linhas.Add(('Impressora: {0}' -f $registro.Impressora))
+                    $linhas.Add(('Documento : {0}' -f $registro.Documento))
+                    $linhas.Add(('Detalhes  : {0}' -f $registro.Detalhes))
+                    $linhas.Add(('-' * 110))
+                }
+                [System.IO.File]::WriteAllLines($save.FileName, $linhas, (New-Object System.Text.UTF8Encoding($true)))
+                [System.Windows.Forms.MessageBox]::Show("Relatorio TXT salvo em:`r`n$($save.FileName)",'Exportar monitoramento','OK','Information') | Out-Null
+            } catch { [System.Windows.Forms.MessageBox]::Show($_.Exception.Message,'Erro ao exportar','OK','Error') | Out-Null }
+        }
+        $save.Dispose()
+    })
+    $janela.Add_FormClosing({ $timerMonitor.Stop(); $timerMonitor.Dispose() })
+    [void]$janela.ShowDialog($form)
+    $janela.Dispose()
+}
+
+$btnMonitorarTrabalhos.Add_Click({ Abrir-MonitorTrabalhosImpressao })
 
 # ============================================================
 #  EVENTOS DOS CONTROLES
@@ -3531,6 +3807,53 @@ $btnReiniciarRemoto.Add_Click({
     } catch {
         Escrever-LogAdminRede "AVISO ao reiniciar ${alvo}: a sessao pode ter sido encerrada pelo proprio reinicio. Detalhe: $($_.Exception.Message)"
         [System.Windows.Forms.MessageBox]::Show("A conexao pode cair quando o computador inicia o reinicio. Verifique se $alvo esta reiniciando antes de tentar novamente.`r`n`r`nDetalhe: $($_.Exception.Message)", "Reinicializacao remota", "OK", "Warning") | Out-Null
+    }
+})
+
+$btnEnviarMensagemRemota.Add_Click({
+    $alvo = $txtSrvDestino.Text.Trim()
+    $mensagem = $txtMensagemRemota.Text.Trim()
+
+    if ([string]::IsNullOrWhiteSpace($alvo)) {
+        [System.Windows.Forms.MessageBox]::Show("Informe o hostname ou IP do computador de destino.", "Enviar mensagem", "OK", "Warning") | Out-Null
+        return
+    }
+    if ([string]::IsNullOrWhiteSpace($mensagem)) {
+        [System.Windows.Forms.MessageBox]::Show("Digite a mensagem que deseja exibir no computador remoto.", "Enviar mensagem", "OK", "Warning") | Out-Null
+        return
+    }
+
+    $confirm = [System.Windows.Forms.MessageBox]::Show("Enviar esta mensagem para todas as sessoes interativas de ${alvo}?`r`n`r`n$mensagem", "Confirmar envio de mensagem", "YesNo", "Question")
+    if ($confirm -ne [System.Windows.Forms.DialogResult]::Yes) { return }
+
+    try {
+        $cred = Get-Credential -Message "Informe uma conta administrativa autorizada para $alvo"
+        if ($null -eq $cred) { Escrever-LogAdminRede "Envio de mensagem cancelado: credenciais nao informadas."; return }
+
+        Escrever-LogAdminRede "Enviando mensagem para as sessoes interativas de $alvo..."
+        $resultado = Invoke-Command -ComputerName $alvo -Credential $cred -ArgumentList $mensagem -ScriptBlock {
+            param([string]$TextoMensagem)
+            $msgExe = Join-Path $env:WINDIR 'System32\msg.exe'
+            if (-not (Test-Path -LiteralPath $msgExe)) { throw "msg.exe nao foi encontrado em $msgExe" }
+            $saida = & $msgExe '*' '/time:90' $TextoMensagem 2>&1 | Out-String
+            $codigo = $LASTEXITCODE
+            if ($codigo -ne 0) {
+                throw "msg.exe retornou codigo $codigo. $($saida.Trim())"
+            }
+            [pscustomobject]@{
+                Computador = $env:COMPUTERNAME
+                Resultado = if ([string]::IsNullOrWhiteSpace($saida)) { 'Mensagem enviada pelo Windows.' } else { $saida.Trim() }
+            }
+        } -ErrorAction Stop
+
+        foreach ($item in $resultado) {
+            Escrever-LogAdminRede "Mensagem enviada para $($item.Computador): $($item.Resultado)"
+        }
+        [System.Windows.Forms.MessageBox]::Show("Comando de mensagem enviado para $alvo.`r`n`r`nA exibicao depende de existir uma sessao de usuario interativa e de o Windows permitir mensagens entre sessoes.", "Enviar mensagem", "OK", "Information") | Out-Null
+        $txtMensagemRemota.Clear()
+    } catch {
+        Escrever-LogAdminRede "ERRO ao enviar mensagem para ${alvo}: $($_.Exception.Message)"
+        [System.Windows.Forms.MessageBox]::Show("Nao foi possivel enviar a mensagem para $alvo.`r`n`r`n$($_.Exception.Message)`r`n`r`nVerifique se o WinRM esta ativo, se a conta tem permissao administrativa e se ha uma sessao interativa no destino.", "Enviar mensagem", "OK", "Error") | Out-Null
     }
 })
 
